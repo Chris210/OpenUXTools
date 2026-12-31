@@ -814,7 +814,8 @@ final class AppModel {
 
     /// Set while several copies are being set up, made or listed (BatchViews.swift).
     private(set) var batch: Batch?
-    var isMakingCopies: Bool { batch?.stage == .running }
+    /// Copies with no place yet count too, as leaving them would lose them.
+    var isMakingCopies: Bool { batch?.stage == .running || batch?.needsPlace == true }
 
     /// The finished copies, while one of their presentations is open in Preview.
     private(set) var finishedCopies: Batch?
@@ -887,6 +888,7 @@ final class AppModel {
             guard !batch.files.isEmpty else {
                 return self.fail(String(localized: "EverySlide found no presentations that it can use. PDFs, files with macros and earlier copies are left out."))
             }
+            batch.asksAtEnd = AutomaticChoices.asksWhereToSave
             batch.start(for: [profile])
             // The originals may be in a folder that cannot be written to.
             if batch.stage == .setUp, let place = Self.choosePlace(near: batch.place, message: batch.problem) {
@@ -894,6 +896,18 @@ final class AppModel {
                 batch.start(for: [profile])
             }
             if batch.stage == .setUp { self.fail(batch.problem ?? "") } else { self.batch = batch }
+        }
+    }
+
+    /// Automatic: asks where the copies go once they are made (Chris, 31 December 2026).
+    func saveCopies() {
+        guard let batch, batch.needsPlace, !isExporting,
+              let place = UITestSupport.exportFolder ?? Self.choosePlace(near: batch.place, message: String(localized: "Choose where to save the folder of copies.")) else { return }
+        errorMessage = nil
+        isExporting = true
+        Task {
+            defer { isExporting = false }
+            do { try await batch.save(in: place) } catch { fail(error.localizedDescription) }
         }
     }
 
@@ -935,7 +949,10 @@ final class AppModel {
                     ?? CopyNames.suggested(for: url, ending: format.fileExtension)
                 let made = try await AutomaticPipeline.makeCopy(of: prepared, with: changes(copy.profile), format: format,
                                                                 at: folder.appendingPathComponent(name))
-                if isOnlyOne { self?.addRecent(note: String(localized: "Exported \(Self.displayDate) · \(made.changes) changes"), for: url) }
+                if isOnlyOne {
+                    let note: () -> Void = { self?.addRecent(note: String(localized: "Exported \(Self.displayDate) · \(made.changes) changes"), for: url) }
+                    if let batch = self?.batch, batch.asksAtEnd { batch.whenSaved = note } else { note() }
+                }
                 return made.needsReview
             }
         })

@@ -203,12 +203,14 @@ struct BatchCopiesView: View {
     private var title: String {
         if isRunning { return isOneCopy ? String(localized: "Making your copy") : String(localized: "Making your copies") }
         guard batch.savedCount == batch.allCopies.count else { return String(localized: "Some copies were not made") }
+        if batch.needsPlace { return isOneCopy ? String(localized: "Your accessible copy is ready") : String(localized: "Your accessible copies are ready") }
         return isOneCopy ? String(localized: "Accessible copy saved") : String(localized: "Your copies are saved")
     }
 
     private var intro: String {
         // One copy has nothing to count.
         if isOneCopy, isRunning || batch.savedCount == 1 { return String(localized: "\(batch.items[0].file.url.lastPathComponent). Your original file is not changed.") }
+        if batch.needsPlace { return String(localized: "Choose where to save the folder of copies.") }
         return isRunning ? String(localized: "Presentation \(batch.current) of \(batch.items.count). You can use other apps while EverySlide works.")
             : String(localized: "Copies saved: \(batch.savedCount) of \(batch.allCopies.count). Your originals have not changed.")
     }
@@ -227,8 +229,9 @@ struct BatchCopiesView: View {
                     .progressViewStyle(.linear)
                     .accessibilityLabel(title)
             } else if batch.failedCount > 0 {
-                Button(action: batch.tryAgain) { Text("Try Again").controlText() }.controlSize(.large)
+                Button(action: batch.tryAgain) { Text("Try Again").controlText() }.controlSize(.large).disabled(model.isExporting)
             }
+            ExportError()
             Card {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     ForEach(items) { item in
@@ -243,7 +246,7 @@ struct BatchCopiesView: View {
                     if !batch.found.leftOut.isEmpty { Text("PDFs, files with macros and earlier copies are left out: \(batch.found.leftOut.count)") }
                     if batch.types.contains(where: { !$0.canOpen }) { DropZone.formats }
                     Text("Suggested alt text and slide titles are left as comments on their slides for you to check.")
-                    Text("Choose Preview beside a copy to compare the slides, check what is left and export a new copy.")
+                    if !batch.needsPlace { Text("Choose Preview beside a copy to compare the slides, check what is left and export a new copy.") }
                 }
                 .ouxFont(.body)
                 .foregroundStyle(OUX.textMuted)
@@ -252,6 +255,11 @@ struct BatchCopiesView: View {
                 StepActions(backTitle: String(localized: "Cancel"), nextTitle: String(localized: "Make Copies"),
                             isWorking: true, workingTitle: batch.isStopping ? String(localized: "Stopping…") : title,
                             back: batch.cancel, next: {})
+            } else if batch.needsPlace {
+                StepActions(backTitle: String(localized: "Cancel"),
+                            nextTitle: isOneCopy ? String(localized: "Export Accessible Copy…") : String(localized: "Export Copies…"),
+                            isWorking: model.isExporting, workingTitle: String(localized: "Exporting…"),
+                            back: model.isExporting ? nil : model.closeBatch, next: model.saveCopies)
             } else {
                 StepActions(backTitle: String(localized: "Show in Finder"), nextTitle: String(localized: "Done"),
                             back: batch.savedCount > 0 ? showInFinder : nil, next: model.closeBatch)
@@ -260,7 +268,12 @@ struct BatchCopiesView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         // Said as it happens, as nothing moves the VoiceOver cursor (SC 4.1.3).
         .onChange(of: batch.current, initial: true) { if isRunning { model.announce(intro) } }
-        .onChange(of: batch.stage) { model.announce(isRunning ? title : "\(title). \(intro)") }
+        .onChange(of: batch.stage) {
+            model.announce(isRunning ? title : "\(title). \(intro)")
+            // Asked straight away when all went well. The button is there for a second try.
+            if batch.needsPlace, batch.savedCount == batch.allCopies.count { Task { model.saveCopies() } }
+        }
+        .onChange(of: batch.needsPlace) { if !isRunning, !batch.needsPlace { model.announce("\(title). \(intro)") } }
     }
 
     private func showInFinder() {
@@ -268,7 +281,7 @@ struct BatchCopiesView: View {
     }
 
     @ViewBuilder private func row(_ item: Batch.Item) -> some View {
-        let saved = isRunning ? [] : item.copies.filter { if case .saved = $0.state { true } else { false } }
+        let saved = isRunning || batch.needsPlace ? [] : item.copies.filter { if case .saved = $0.state { true } else { false } }
         Group {
             if saved.isEmpty {
                 details(item)
@@ -328,6 +341,7 @@ struct BatchCopiesView: View {
         let (words, symbol, colour): (String, String, Color) = switch copy.state {
         case .waiting: isRunning ? (String(localized: "Waiting"), "clock", OUX.textMuted) : (String(localized: "Not made"), "minus.circle", OUX.textMuted)
         case .working: (String(localized: "In progress"), "arrow.triangle.2.circlepath", OUX.accentText)
+        case .saved(let toCheck) where batch.asksAtEnd: ("\(String(localized: "Items to check")): \(toCheck.formatted())", "checkmark.circle", OUX.success)
         case .saved(let toCheck): (String(localized: "Saved. Items to check: \(toCheck)"), "checkmark.circle", OUX.success)
         case .failed: (String(localized: "Not saved"), "xmark.circle", OUX.danger)
         }

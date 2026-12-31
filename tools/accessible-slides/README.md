@@ -262,7 +262,7 @@ The code is `Model/Setup.swift` (who is asked, and the order) and `Views/SetupVi
 
 Drop one presentation, several files or a folder on the window, choose them on the start page or press ⌘O.
 
-- **Automatic** copies them straight away, one copy of each, for the profiles in Settings.
+- **Automatic** copies them straight away, one copy of each, for the profiles in Settings. It asks where to save them once they are made. If that is cancelled, the copies wait in the window until you choose a place or Cancel. To save beside the originals without being asked, turn off **Ask where to save each copy** in Settings › Automatic.
 - **Review Each Change** first asks who the copies are for. The profiles in Settings are ticked at the start; Select All ticks the rest. One presentation then goes on to Choose fixes. For a folder or several files, EverySlide lists what it can convert by file type, and copies them when you choose **Make Copies**.
 
 What happens to the copies:

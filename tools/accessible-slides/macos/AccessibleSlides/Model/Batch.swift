@@ -49,6 +49,10 @@ final class Batch {
     var typesLeftOut: Set<String> = []
     /// Where the folder of copies goes, when not beside the originals.
     var savePlace: URL?
+    /// The copies are made in a temporary folder, until a person chooses where they go (`save`).
+    var asksAtEnd = false
+    /// Run once the copies are where they stay.
+    @ObservationIgnored var whenSaved: (() -> Void)?
     /// Why the copies could not be started.
     private(set) var problem: String?
 
@@ -128,9 +132,11 @@ final class Batch {
 
     func start(for profiles: [CopyProfile]) {
         guard stage == .setUp, let place, !profiles.isEmpty, !files.isEmpty else { return }
-        let folder = CopyNames.unused(place.appendingPathComponent(CopyNames.folder, isDirectory: true))
+        // TemporaryFiles clears folders of this name at the next launch.
+        let parent = asksAtEnd ? FileManager.default.temporaryDirectory.appendingPathComponent("AccessibleSlidesExport-\(UUID().uuidString)", isDirectory: true) : place
+        let folder = CopyNames.unused(parent.appendingPathComponent(CopyNames.folder, isDirectory: true))
         do {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: asksAtEnd)
         } catch {
             problem = error.localizedDescription
             return
@@ -141,6 +147,20 @@ final class Batch {
             Item(file: file, copies: zip(profiles, labels).map { Copy(profile: $0, label: profiles.count > 1 ? $1 : nil) })
         }
         run()
+    }
+
+    /// Copies are made, and are lost unless a person says where they go.
+    var needsPlace: Bool { asksAtEnd && stage == .finished && savedCount > 0 }
+
+    /// Moves the folder of copies out of the temporary one.
+    func save(in place: URL) async throws {
+        guard needsPlace, let made = folder else { return }
+        let end = CopyNames.unused(place.appendingPathComponent(CopyNames.folder, isDirectory: true))
+        // It can be on another disk, which takes time.
+        try await Task.detached(priority: .userInitiated) { try FileManager.default.moveItem(at: made, to: end) }.value
+        folder = end
+        asksAtEnd = false
+        whenSaved?()
     }
 
     func tryAgain() {
