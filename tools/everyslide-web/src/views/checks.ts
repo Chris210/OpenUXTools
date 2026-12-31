@@ -21,6 +21,11 @@ const onward = (from: Screen) => {
   return button('primary', NAMES[next]!, () => go(next), undefined, 'arrow');
 };
 const back = (from: Screen) => button('quiet', 'Back', () => go(step(from, -1)));
+/** Leaves the rest of step 3, which the steps then show as skipped. */
+const skipAll = () => button('quiet', 'Skip All', () => {
+  app.checksSeen = false;
+  go('download');
+});
 
 // --- Images -----------------------------------------------------------------------
 
@@ -96,6 +101,7 @@ export function imagesView(): View {
       picture(deck, image, false), h('span', { class: 'image__words' }, h('span', { class: 'strong' }, label(image)), states[index]!)));
   const detail = h('div', { class: 'describe' });
   const next = h('div', { class: 'actions__next' });
+  const skip = skipAll();
 
   const update = () => {
     images.forEach((image, index) => {
@@ -107,6 +113,7 @@ export function imagesView(): View {
     });
     progress.textContent = `${images.filter(isDone).length} of ${images.length} images done`;
     const last = app.image === images.length - 1;
+    skip.hidden = last && step('images', 1) === 'download';
     const wanted = last ? 'last' : isDone(images[app.image]!) ? 'next' : 'skip';
     if (next.dataset.wanted === wanted) return; // keep the keyboard where it is
     next.dataset.wanted = wanted;
@@ -187,7 +194,7 @@ export function imagesView(): View {
     ],
     actions: [
       button('quiet', 'Back', () => (app.image > 0 ? select(app.image - 1) : go(step('images', -1)))),
-      progress, next,
+      progress, skip, next,
     ],
   };
 }
@@ -305,7 +312,7 @@ export function captionsView(): View {
       h('ul', { class: 'stack' }, ...cards),
       notice('info', 'This page can’t write captions from speech.', 'EverySlide for Mac can, and the video stays on your Mac. You can also add a .vtt or .srt file made in another app.'),
     ],
-    actions: [back('captions'), progress, onward('captions')],
+    actions: [back('captions'), progress, ...(step('captions', 1) === 'download' ? [] : [skipAll()]), onward('captions')],
   };
 }
 
@@ -378,7 +385,7 @@ export function titlesView(): View {
       h('ul', { class: 'stack' }, ...cards),
       drawnNote(),
     ],
-    actions: [back('titles'), progress, onward('titles')],
+    actions: [back('titles'), progress, ...(step('titles', 1) === 'download' ? [] : [skipAll()]), onward('titles')],
   };
 }
 

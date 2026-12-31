@@ -9031,217 +9031,217 @@
         }
       }
     },
-    "International students" : {
+    "English as a Second Language" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الطلاب الدوليون"
+            "value" : "العربية كلغة ثانية"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Estudiants internacionals"
+            "value" : "Català com a segona llengua"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zahraniční studenti"
+            "value" : "Čeština jako druhý jazyk"
           }
         },
         "cy" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Myfyrwyr rhyngwladol"
+            "value" : "Cymraeg fel ail iaith"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Internationale studerende"
+            "value" : "Dansk som andetsprog"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Internationale Studierende"
+            "value" : "Deutsch als Zweitsprache"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Διεθνείς φοιτητές"
+            "value" : "Ελληνικά ως δεύτερη γλώσσα"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Estudiantes internacionales"
+            "value" : "Español como segunda lengua"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kansainväliset opiskelijat"
+            "value" : "Suomi toisena kielenä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Étudiants internationaux"
+            "value" : "Français langue seconde"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "סטודנטים בינלאומיים"
+            "value" : "עברית כשפה שנייה"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अंतरराष्ट्रीय छात्र"
+            "value" : "दूसरी भाषा के रूप में हिन्दी"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Međunarodni studenti"
+            "value" : "Hrvatski kao drugi jezik"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nemzetközi hallgatók"
+            "value" : "Magyar mint második nyelv"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mahasiswa internasional"
+            "value" : "Bahasa Indonesia sebagai bahasa kedua"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Studenti internazionali"
+            "value" : "Italiano come seconda lingua"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "留学生"
+            "value" : "第二言語としての日本語"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "유학생"
+            "value" : "제2언어로서의 한국어"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pelajar antarabangsa"
+            "value" : "Bahasa Melayu sebagai bahasa kedua"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Internasjonale studenter"
+            "value" : "Norsk som andrespråk"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Internationale studenten"
+            "value" : "Nederlands als tweede taal"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Studenci zagraniczni"
+            "value" : "Polski jako drugi język"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Estudantes internacionais"
+            "value" : "Português como segunda língua"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Estudantes internacionais"
+            "value" : "Português como língua segunda"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Studenți internaționali"
+            "value" : "Română ca a doua limbă"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Иностранные студенты"
+            "value" : "Русский как второй язык"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zahraniční študenti"
+            "value" : "Slovenčina ako druhý jazyk"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mednarodni študenti"
+            "value" : "Slovenščina kot drugi jezik"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Internationella studenter"
+            "value" : "Svenska som andraspråk"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "นักศึกษาต่างชาติ"
+            "value" : "ภาษาไทยเป็นภาษาที่สอง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uluslararası öğrenciler"
+            "value" : "İkinci dil olarak Türkçe"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Іноземні студенти"
+            "value" : "Українська як друга мова"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sinh viên quốc tế"
+            "value" : "Tiếng Việt như ngôn ngữ thứ hai"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "国际学生"
+            "value" : "中文作为第二语言"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "國際學生"
+            "value" : "中文作為第二語言"
           }
         }
       }
