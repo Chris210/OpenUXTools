@@ -2,7 +2,7 @@
 
 Choose and pilot presentation accessibility software for your university, with questions for teaching, IT and procurement.
 
-Open UX Tools · Updated 30 December 2026
+Open UX Tools · Updated 1 January 2027
 
 Universities have four jobs here: writing new slides, repairing old ones, publishing them and supporting staff. No single tool covers all four.
 
@@ -29,8 +29,8 @@ Record what each tool missed, which fixes staff accepted or rejected, and how lo
 | Question | Answer |
 | --- | --- |
 | Supplier | Open UX Tools, an independent open source project led by Dr Christopher J. Parker. It is not a Loughborough University product. |
-| Version described | EverySlide 1.1.0, for macOS 14 or later |
-| Web version | [Runs in the browser](https://everyslide.co.uk/check/) with nothing to install. Slides are processed on the device and are not uploaded. It opens .pptx, .ppsx and .potx files and makes 15 of the 16 checks at WCAG level AA. It cannot look for pictures of text. Tested in Chromium, Firefox and WebKitGTK, but not yet in Safari on a Mac, on an iPhone or with a screen reader. |
+| Version described | EverySlide 2.0.0, for macOS 14 or later |
+| Web version | [Runs in the browser](https://everyslide.co.uk/check/) with nothing to install. Slides are processed on the device and are not uploaded. It opens .pptx, .ppsx and .potx files and makes 16 of the 17 checks at WCAG level AA. It cannot look for pictures of text. Tested in Chromium, Firefox and WebKitGTK, but not yet in Safari on a Mac, on an iPhone or with a screen reader. |
 | Signing | Signed with an Apple Developer ID and notarised by Apple. The hardened runtime is on. EverySlide does not use Apple’s App Sandbox, because it needs to start LibreOffice for some conversions. |
 | Accounts and tracking | No account, analytics or tracking |
 | WCAG level | Checks against WCAG 2.2 level AA by default. EverySlide for Mac can be set to A, AA or AAA. The web version uses AA. |

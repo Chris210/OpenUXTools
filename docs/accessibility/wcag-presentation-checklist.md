@@ -25,7 +25,7 @@ Work through this list before you share a deck. The numbers are the WCAG 2.2 cri
 
 Start with the original deck and run a checker. Repair what you can on a copy, then test the file you will share. For each problem, note the slide number, what was wrong, what you did and whether you tested the export. Check again after a conversion or a big edit.
 
-[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=wcag-presentation-checklist) makes 16 checks at level AA on a Mac, applies the fixes it supports and can save a report as HTML, CSV or PDF. The [coverage matrix](wcag-coverage-matrix.md) shows exactly what it does for each criterion. You still have to judge the descriptions, the reading order and the media.
+[EverySlide](https://openuxtools.gumroad.com/l/EverySlide?utm_source=github&utm_medium=referral&utm_campaign=everyslide_discovery&utm_content=wcag-presentation-checklist) makes 17 checks at level AA on a Mac, applies the fixes it supports and can save a report as HTML, CSV or PDF. The [coverage matrix](wcag-coverage-matrix.md) shows exactly what it does for each criterion. You still have to judge the descriptions, the reading order and the media.
 
 ## Review record to print
 

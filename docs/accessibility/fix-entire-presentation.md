@@ -2,11 +2,11 @@
 
 Improve a whole PowerPoint deck in one working session: fix repeated problems first, then review the slides that need you.
 
-Open UX Tools · Updated 30 December 2026
+Open UX Tools · Updated 1 January 2027
 
 Fix repeated problems before single ones. Small text or a poor template colour may affect most of a deck, and correcting it slide by slide wastes time.
 
-EverySlide applies its supported fixes to every slide in one deck, on a Mac or in the [web version](https://everyslide.co.uk/check/). It opens one presentation at a time. It does not process a folder.
+EverySlide applies its supported fixes to every slide in one deck, on a Mac or in the [web version](https://everyslide.co.uk/check/). EverySlide for Mac can also copy a whole folder, for one or more profiles at once. The web version opens one presentation at a time.
 
 ## Find what repeats
 

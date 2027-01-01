@@ -28,11 +28,12 @@ A diagnosis does not tell you which background colour someone likes. Ask your au
 
 | Preset | Main readability changes |
 | --- | --- |
-| Dyslexia | Clearer font, larger text, wider line spacing, left-aligned text, bold instead of italics, and a soft background |
-| Autism | Calmer colours, less motion, no sound effects, plain backgrounds and a consistent layout. Lists figures of speech |
-| ADHD | An overview slide, slide numbers, less motion and no sound effects |
+| Dyslexia | Clearer font, larger text, wider line spacing, left-aligned text, bold instead of italics, and a yellow background |
+| Autism | Calmer colours, less motion, no sound effects, plain white backgrounds and a consistent layout. Lists figures of speech |
+| ADHD | An overview slide, slide numbers, less motion, no sound effects and a blue background |
 | Low vision | Clearer font, body text of at least 32 pt, wider line spacing and plain backgrounds behind text |
 | English as a Second Language | Keeps your fonts, sizes and colours. Lists figures of speech, sentences over 20 words and slides that are hard to read |
+| Deaf and hard of hearing | Removes animation and sound effects. Lists videos, sounds, slides without speaker notes, busy slides, long sentences and hard-to-read slides |
 | Accessibility only | None. Makes the WCAG changes and keeps the rest of your design |
 
 Dyslexia, Autism, ADHD and English as a Second Language also turn paragraphs into bullet points where they can. Dyslexia, Autism and ADHD list busy slides, long sentences and slides that are hard to read. For those three, you can say where the slides will be used, from primary school to work. That changes the limits for sentence length and reading level, and nothing else.

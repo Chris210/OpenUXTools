@@ -2,7 +2,7 @@
 
 Which PowerPoint accessibility checker should you use on a Mac? Compare EverySlide, PowerPoint’s own checker, Grackle Office and manual review.
 
-Open UX Tools · Updated 30 December 2026
+Open UX Tools · Updated 1 January 2027
 
 Which checker is best depends on what you are doing.
 
@@ -17,8 +17,8 @@ We make EverySlide, so read this as a comparison by one of the makers. It is bas
 | Tool or approach | Best for | Limits |
 | --- | --- | --- |
 | PowerPoint Accessibility Checker | Finding and correcting problems while you write in PowerPoint | Checks vary by version. Current versions can check contrast over pictures. Review its automatic picture descriptions |
-| EverySlide | Improving a finished .pptx deck on macOS 14 or later, including type, spacing and layout | Makes selected checks. Lists contrast over pictures but does not measure it. Review suggested descriptions, titles and layout |
-| EverySlide web version | Improving a finished .pptx deck [in a browser](https://everyslide.co.uk/check/), without installing anything or uploading the slides | Makes 15 of the 16 AA checks. It cannot look for pictures of text or draft picture descriptions. Not yet tested in Safari on a Mac, on an iPhone or with a screen reader |
+| EverySlide | Improving a finished .pptx deck on macOS 14 or later, including type, spacing and layout | Makes selected checks. Measures contrast over pictures and lists uncertain cases. Review suggested descriptions, titles and layout |
+| EverySlide web version | Improving a finished .pptx deck [in a browser](https://everyslide.co.uk/check/), without installing anything or uploading the slides | Makes 16 of the 17 AA checks. It cannot look for pictures of text or draft picture descriptions. Not yet tested in Safari on a Mac, on an iPhone or with a screen reader |
 | Grackle Office | People who work in Word and PowerPoint on Windows, Mac or the web, and want fixes in a task pane | Listed at US$20 a month or US$120 a year for each user on 26 December 2026, with a trial. Confirm the terms with Grackle |
 | VoiceOver and manual review | Finding out whether people can follow the content | Takes time and judgement, and fixes nothing for you |
 

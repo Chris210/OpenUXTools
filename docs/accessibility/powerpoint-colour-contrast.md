@@ -2,7 +2,7 @@
 
 Find pale or low-contrast text in PowerPoint, measure it, and fix it, including text over photographs.
 
-Open UX Tools · Updated 30 December 2026
+Open UX Tools · Updated 1 January 2027
 
 Pale grey text can look elegant on your own screen and vanish on a projector. Measure it. WCAG 2.2 level AA asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text, which means 18 pt, or 14 pt bold. Chart lines, icons and other graphics that carry meaning generally need 3:1 against the colours next to them.
 
@@ -27,7 +27,7 @@ A single pair of colours only describes a solid background. Over a gradient, a p
 
 ## What EverySlide does
 
-EverySlide corrects text and graphic colours where it can work out both of them. Where it cannot, as with text over a picture, it changes nothing and lists the text for you.
+EverySlide corrects text and graphic colours where it can work out both of them. It measures text over pictures, gradients and styled tables. Where the result is uncertain, as over a video or a recoloured picture, it changes nothing and lists the text for you.
 
 ![Text contrast fix. It changes text colour to reach at least 4.5 to 1, or 3 to 1 for large text. Text on photos, gradients and table styles is left for you to check. It is on, and will change slide 62. Success criterion 1.4.3, level AA.](https://everyslide.co.uk/screenshots/case-study/fix-contrast.webp)
 
