@@ -212,7 +212,7 @@ final class ImportToExportUITests: XCTestCase {
         // The EverySlide menu, in Chris's order. The first menu is Apple's. Dividers have no title.
         let menu = app.menuBars.menuBarItems.element(boundBy: 1).menuItems.allElementsBoundByIndex.map(\.title)
         print("EverySlide menu: \(menu)")
-        XCTAssertEqual(menu.filter { !$0.isEmpty }.prefix(6), ["About EverySlide", "Check for Updates…", "Settings…", "Set Up EverySlide…", "Share EverySlide…", "Support EverySlide"])
+        XCTAssertEqual(menu.prefix(10), ["About EverySlide", "Check for Updates…", "", "Settings…", "Set Up EverySlide…", "", "Share EverySlide…", "Support EverySlide", "", "Services"])
         done.click()
         XCTAssert(app.buttons["choose-one"].firstMatch.waitForExistence(timeout: 10), "Done did not go back to the start page.")
     }

@@ -146,7 +146,9 @@ struct AccessibleSlidesApp: App {
         // every item in each group (HIG, Menus › Icons: all or none in a
         // group). MenuItemLabel shows the icon only when that is on; the
         // title, VoiceOver name and string key are the same either way.
-        // The sidebar uses the same "gear" symbol as Settings….
+        // Settings… is the system's own item (from the Settings scene, with
+        // ⌘,), so there is no second one here. The sidebar uses the same
+        // "gear" symbol as that system item.
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button { AppInfo.showAboutPanel() } label: {
@@ -156,24 +158,6 @@ struct AccessibleSlidesApp: App {
                     MenuItemLabel("Check for Updates…", systemImage: "arrow.clockwise.circle")
                 }
                     .disabled(!updates.canCheckForUpdates)
-            }
-            // Chris's order (1 January 2027). Share and Support are about the
-            // app, not help with it, so they are here, not in the Help menu.
-            // Replaced, as SwiftUI puts its own Settings… below anything added here.
-            CommandGroup(replacing: .appSettings) {
-                SettingsLink { MenuItemLabel("Settings…", systemImage: "gear") }
-                    .keyboardShortcut(",")
-                SetupCommand(model: model)
-                Divider()
-                // Opens a new email with no recipient for the person to send
-                // to others. The app itself sends nothing.
-                Button { AppInfo.shareByEmail() } label: {
-                    MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
-                }
-                // Opens the Gumroad page, where people can pay what they like.
-                Button { AppInfo.openSupportPage() } label: {
-                    MenuItemLabel("Support EverySlide", systemImage: "heart")
-                }
             }
             CommandGroup(replacing: .newItem) {
                 Button { model.chooseFile() } label: {
@@ -278,6 +262,25 @@ struct AccessibleSlidesApp: App {
                 .writingToolsSetting()
                 .respectsReduceMotion()
                 .environment(model)
+        }
+        .commands {
+            // Chris's order (1 January 2027). Share and Support are about the
+            // app, not help with it, so they are here, not in the Help menu.
+            // On this scene, as it adds Settings…: from the window's commands
+            // these items would come above it.
+            CommandGroup(after: .appSettings) {
+                SetupCommand(model: model)
+                Divider()
+                // Opens a new email with no recipient for the person to send
+                // to others. The app itself sends nothing.
+                Button { AppInfo.shareByEmail() } label: {
+                    MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
+                }
+                // Opens the Gumroad page, where people can pay what they like.
+                Button { AppInfo.openSupportPage() } label: {
+                    MenuItemLabel("Support EverySlide", systemImage: "heart")
+                }
+            }
         }
     }
 }
