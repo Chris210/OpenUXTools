@@ -138,9 +138,19 @@ final class ImportToExportUITests: XCTestCase {
         for element in [step, slide, back] {
             XCTAssert(element.exists && window.contains(element.frame), "\(element) is outside the window in Preview.")
         }
+        // The View menu changes the slide, as the buttons beside it do.
+        app.typeKey("[", modifierFlags: [.command, .option])
+        let second = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Slide 2 of' OR value BEGINSWITH 'Slide 2 of'")).firstMatch
+        XCTAssert(second.waitForNonExistence(timeout: 10), "⌥⌘[ did not go to the first slide.")
+        app.menuBars.menuBarItems["View"].click()
+        app.menuBars.menuItems["Next Slide"].click()
+        XCTAssert(second.waitForExistence(timeout: 10), "View › Next Slide did not change the slide.")
         pressNext(in: app, expecting: ["Continue to Export"], "Preview did not finish.")
-        // Export: the folder comes from the test, not the folder picker.
-        pressNext(in: app, expecting: ["Export Accessible Copy", "Export Accessible Copy…"], "Export was not ready.")
+        // Export, from the File menu: the folder comes from the test, not the folder picker.
+        let export = app.buttons.matching(NSPredicate(format: "identifier == 'step-next' AND label BEGINSWITH 'Export Accessible Copy'")).firstMatch
+        XCTAssert(export.waitForExistence(timeout: Self.workTimeout) && export.wait(for: \.isEnabled, toEqual: true, timeout: Self.workTimeout), "Export was not ready.")
+        app.menuBars.menuBarItems["File"].click()
+        app.menuBars.menuItems["Export…"].click()
 
         let heading = app.descendants(matching: .any)["saved-heading"].firstMatch
         XCTAssert(heading.waitForExistence(timeout: Self.workTimeout), "The Accessible copy saved sheet did not appear.")

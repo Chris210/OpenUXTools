@@ -4,7 +4,7 @@
 // are in docs/interaction-patterns.md at the top of the repository.
 //
 // - Toggle squash: switches and checkboxes squash while pressed, then spring back.
-// - Hold to confirm: deleting something means pressing and holding.
+// - Hold to confirm: press and hold to delete, or click to be asked first.
 // - Pill glide: the selected pill in a segmented control glides to the new choice.
 // - Skeleton handoff: a placeholder shaped like the content fades into it.
 // - Button to progress: a button that starts work shows that work inside itself.
@@ -285,14 +285,14 @@ extension View {
 
 // MARK: - Hold to confirm
 
-/// A delete button that works only when pressed and held. A fill runs across
-/// it while held; letting go early cancels. Keyboard and VoiceOver users get
-/// the usual confirmation dialogue instead, as holding a key is hard for
-/// some people (WCAG 2.1.1, 2.5.1).
+/// A delete button that works when pressed and held. A fill runs across it
+/// while held. A click, or letting go early, asks in the usual confirmation
+/// dialogue instead, as do the keyboard and VoiceOver, because holding is
+/// hard for some people (WCAG 2.1.1, 2.5.1).
 struct HoldToConfirmButton: View {
     /// The button's words, already localised, such as "Remove Profile".
     let title: String
-    /// The confirmation dialogue's title, for keyboard and VoiceOver users.
+    /// The confirmation dialogue's title.
     let confirmTitle: String
     let action: () -> Void
 
@@ -311,6 +311,8 @@ struct HoldToConfirmButton: View {
             .onLongPressGesture(minimumDuration: OUXMotion.holdDuration, maximumDistance: 24) {
                 complete()
             } onPressingChanged: { pressing in
+                // `complete` has cleared the start, or runs next and closes this.
+                if !pressing, pressStart != nil { confirming = true }
                 pressStart = pressing ? Date() : nil
             }
             .focusable(isEnabled)
@@ -323,9 +325,9 @@ struct HoldToConfirmButton: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityHint(Text("Asks you to confirm first."))
             .accessibilityAction { confirming = true }
-            .help(Text("Press and hold to remove."))
+            .help(Text("Click, or press and hold, to remove."))
 
-            Text("Press and hold to remove.")
+            Text("Click, or press and hold, to remove.")
                 .noteStyle()
                 .accessibilityHidden(true)
         }
@@ -372,6 +374,7 @@ struct HoldToConfirmButton: View {
 
     private func complete() {
         pressStart = nil
+        confirming = false
         // A firm tick on a Force Touch trackpad says it is done.
         NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
         action()
@@ -721,7 +724,6 @@ struct ExpandingSearchField: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .keyboardShortcut("f", modifiers: .command)
             .focused($buttonFocused)
             .accessibilityLabel(Text("Search"))
             .help(Text("Search (⌘F)"))
@@ -763,6 +765,8 @@ struct ExpandingSearchField: View {
             }
         }
         .animation(reduceMotion ? nil : OUXMotion.glide, value: expanded)
+        // Edit › Find…, which has the shortcut (⌘F).
+        .focusedSceneValue(\.find, toggle)
     }
 
     private func toggle() {
