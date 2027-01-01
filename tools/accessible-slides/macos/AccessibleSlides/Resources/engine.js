@@ -16850,7 +16850,7 @@ ${level === "AAA" ? "" : `<li>Reading level limit: ${readingLimit(input.settings
 		if (!rgb) return;
 		const choice = BACKGROUND_COLOURS[ctx.settings.backgroundColour];
 		const hex = rgbToHex(rgb).toUpperCase();
-		for (const group of backgroundSources(ctx)) {
+		for (const group of backgroundSources(ctx, () => false)) {
 			if (group.fill.kind === "complex") continue;
 			if (group.fill.kind === "solid" && rgbToHex(group.fill.rgb).toUpperCase() === hex) continue;
 			const slides = group.slides.filter((s) => !isAddedSlide(s));
