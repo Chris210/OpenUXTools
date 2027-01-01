@@ -146,9 +146,7 @@ struct AccessibleSlidesApp: App {
         // every item in each group (HIG, Menus › Icons: all or none in a
         // group). MenuItemLabel shows the icon only when that is on; the
         // title, VoiceOver name and string key are the same either way.
-        // Settings… is the system's own item (from the Settings scene, with
-        // ⌘,), so there is no second one here. The sidebar uses the same
-        // "gear" symbol as that system item.
+        // The sidebar uses the same "gear" symbol as Settings….
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button { AppInfo.showAboutPanel() } label: {
@@ -161,7 +159,10 @@ struct AccessibleSlidesApp: App {
             }
             // Chris's order (1 January 2027). Share and Support are about the
             // app, not help with it, so they are here, not in the Help menu.
-            CommandGroup(after: .appSettings) {
+            // Replaced, as SwiftUI puts its own Settings… below anything added here.
+            CommandGroup(replacing: .appSettings) {
+                SettingsLink { MenuItemLabel("Settings…", systemImage: "gear") }
+                    .keyboardShortcut(",")
                 SetupCommand(model: model)
                 Divider()
                 // Opens a new email with no recipient for the person to send

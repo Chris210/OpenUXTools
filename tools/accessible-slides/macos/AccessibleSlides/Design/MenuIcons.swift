@@ -11,7 +11,7 @@
 //
 // - Off: the app's own menu items carry no icon at all, on every macOS
 //   version, so no group is half with icons and half without. Standard
-//   items that macOS supplies itself (Settings…, Quit, Edit) keep the
+//   items that macOS supplies itself (Quit, Edit) keep the
 //   system's own behaviour.
 // - On: every item in each of the app's groups has an icon (HIG, Menus ›
 //   Icons: "provide icons for all menu items in a group, or none of them").
