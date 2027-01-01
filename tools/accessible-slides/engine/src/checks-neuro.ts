@@ -25,10 +25,9 @@ const commentDate = (ctx: Context) => ctx.options.commentDate ?? '2026-01-01T00:
 
 // --- Background colour ------------------------------------------------------------------
 // Runs before every contrast check, so contrast is measured against the new
-// colour. Slides whose background or template holds a picture are left
-// alone (as for the other background changes), and picture, pattern and
-// gradient backgrounds are left to "Plain backgrounds behind text", which
-// uses the chosen colour when it is on. Text on shapes, bands and other
+// colour. Slides with pictures change too (Chris, 1 January 2027). Picture,
+// pattern and gradient backgrounds are left to "Plain backgrounds behind
+// text", which uses the chosen colour when it is on. Text on shapes, bands and other
 // artwork keeps whatever is really behind it.
 
 export function checkBackgroundColour(ctx: Context): void {
@@ -36,7 +35,7 @@ export function checkBackgroundColour(ctx: Context): void {
   if (!rgb) return;
   const choice = BACKGROUND_COLOURS[ctx.settings.backgroundColour as Exclude<typeof ctx.settings.backgroundColour, 'default'>];
   const hex = rgbToHex(rgb).toUpperCase();
-  for (const group of backgroundSources(ctx)) {
+  for (const group of backgroundSources(ctx, () => false)) {
     if (group.fill.kind === 'complex') continue;
     if (group.fill.kind === 'solid' && rgbToHex(group.fill.rgb).toUpperCase() === hex) continue;
     const slides = group.slides.filter((s) => !isAddedSlide(s));

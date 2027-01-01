@@ -121,8 +121,8 @@ test('Default keeps the deck’s own backgrounds', () => {
 test('Dyslexia gives slides the yellow from Rello and Bigham (2017) before contrast is checked', () => {
   const { files, items } = apply(fixture('problem-deck.pptx').toString('base64'), { settings: { backgroundColour: 'dyslexia' } });
   assert.equal(bgOf(slideXml(files, 1)), 'F8FD89');
-  // Slide 2 has a picture, so its background is left alone.
-  assert.notEqual(bgOf(slideXml(files, 2)), 'F8FD89');
+  // Slide 2 has a picture, and changes too.
+  assert.equal(bgOf(slideXml(files, 2)), 'F8FD89');
   assert.ok(items.some((i) => i.checkId === 'background-colour' && i.status === 'fixed'));
   // The soft off-white is not used on top of the chosen colour.
   assert.ok(!items.some((i) => i.checkId === 'soft-background' && i.status === 'fixed'));
