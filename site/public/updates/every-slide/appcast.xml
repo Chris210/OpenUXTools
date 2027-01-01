@@ -3,6 +3,31 @@
     <channel>
         <title>EverySlide</title>
         <item>
+            <title>2.0.0</title>
+            <pubDate>Fri, 01 Jan 2027 22:02:49 +0000</pubDate>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/Chris210/OpenUXTools/releases/download/every-slide-2.0.0-19/EverySlide-2.0.0-19.zip" length="8848402" type="application/octet-stream" sparkle:edSignature="GoTFpq7GTAIGthF/rB0fZndktEJ/qX4xr3U2G+ZBnp9jbZ3qh4Q6b6VhwVZii7AfXPRPIXTbm8CQ8iihUFV4Cw==" />
+            <description sparkle:format="plain-text">Happy New Year. EverySlide 2.0.0 is here.
+
+Copy a whole folder, for several audiences at once. Drop in a folder or several presentations, choose one or more profiles, and EverySlide saves a copy of each presentation for each profile. Automatic shows how far it has got and about how long is left, asks where to save, and lets you open or preview each finished copy.
+
+Set up in a few questions. New users choose a font, text size and profile when EverySlide first opens. OpenDyslexic is now a font choice, and Tools &gt; Install Accessible Fonts installs it with the others.
+
+More profiles and colour. There is a new Deaf and hard of hearing profile. Dyslexia, ADHD and Autism now bring their background colour, including on slides with pictures. International students is now called English as a Second Language.
+
+More is checked and fixed. Contrast is measured over pictures, gradients and styled tables. Hidden text is removed from the copy for you to check or undo. Charts and equations get draft alt text from their own data, videos can be captioned, and speaking prompts can be added to your speaker notes.
+
+Review in one place. Preview shows larger slides beside one list of everything to check, with an outline around what changed. You can tell EverySlide not to read an object out. Your answers are kept if you quit or close a file.
+
+A complete menu bar. Export, Find, Mark as Checked and the slide commands are in the menus with their shortcuts. There is also a new Support tab.
+
+Fixed: cut-off plain-English text, line spacing set in points, text made smaller than its template's size, chart years written with a comma, captions losing their first line, late changes marked as saved, and unread objects moving. EverySlide now asks before quitting while a copy is being saved.
+
+Captions, drafts and rewording written on your Mac can be wrong. Check them before you share.</description>
+        </item>
+        <item>
             <title>1.1.0</title>
             <pubDate>Sun, 27 Dec 2026 17:33:14 +0000</pubDate>
             <sparkle:version>17</sparkle:version>
