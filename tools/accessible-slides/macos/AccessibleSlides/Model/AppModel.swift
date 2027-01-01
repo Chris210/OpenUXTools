@@ -1239,6 +1239,16 @@ final class AppModel {
         isAskingToStartAgain = true
     }
 
+    /// File › Close File. The answers are kept as when another file is opened.
+    func closeKeepingAnswers() {
+        if finishedCopies != nil { return backToCopies() }
+        // Without a key nothing has been saved, so closing would lose the answers.
+        guard answersKey != nil else { return askToStartAgain() }
+        finishTyping()
+        leaveFile()
+    }
+
+    /// Closes the deck and deletes its answers.
     func closeFile() {
         openRequest += 1
         openTask?.cancel()
@@ -2042,6 +2052,17 @@ final class AppModel {
     var isExporting = false
     /// Copies on Export that are not ticked.
     var copiesLeftOut: Set<[ProfileChoice]> = []
+    /// For File › Export…: the main button on screen is the one that exports.
+    var canExport: Bool {
+        guard !isExporting, !isShowingSheet else { return false }
+        if let batch { return batch.needsPlace }
+        guard fileURL != nil, !isBusy else { return false }
+        return mode == .automatic ? hasChangedCopy : step == .export && preview != nil && !copiesToExport.isEmpty
+    }
+    /// Menu commands still work behind a sheet, unlike the buttons there.
+    private var isShowingSheet: Bool { saved != nil || isAskingToStartAgain || isSettingUp }
+    /// For the slide commands in the View menu.
+    var isShowingSlides: Bool { fileURL != nil && (mode == .automatic || step == .preview) && !isShowingSheet }
     var copiesToExport: [CopyProfile] { exportCopies.filter { !copiesLeftOut.contains($0.id) } }
 
     /// Saves the accessible copy through the Mac's own Save dialog. The

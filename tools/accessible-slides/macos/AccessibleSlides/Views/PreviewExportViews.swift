@@ -317,6 +317,7 @@ private struct SplitSlideParts: View {
 }
 
 /// Previous and next buttons that move the Before and After previews together.
+/// Their shortcuts are in the View menu.
 private struct SlideNavigator: View {
     @Environment(AppModel.self) private var model
     var iconsOnly = false
@@ -335,7 +336,6 @@ private struct SlideNavigator: View {
         HStack(spacing: OUX.space3) {
             end("First Slide", "chevron.backward.2", slide: 1)
                 .help("First slide (⌥⌘[)")
-                .keyboardShortcut("[", modifiers: [.command, .option])
             Button {
                 Task { await model.showSlide(model.previewSlide - 1) }
             } label: {
@@ -343,7 +343,6 @@ private struct SlideNavigator: View {
                     .labelStyle(NavigatorLabelStyle(iconOnly: iconsOnly))
                     .controlLabel()
             }
-            .keyboardShortcut("[", modifiers: .command)
             .disabled(model.previewSlide <= 1)
             .help("Previous slide (⌘[)")
 
@@ -366,13 +365,11 @@ private struct SlideNavigator: View {
                     .labelStyle(NavigatorLabelStyle(iconOnly: iconsOnly, iconTrails: true))
                     .controlLabel()
             }
-            .keyboardShortcut("]", modifiers: .command)
             .disabled(model.previewSlide >= model.slideCount)
             .help("Next slide (⌘])")
             .accessibilityIdentifier("preview-next-slide")
             end("Last Slide", "chevron.forward.2", slide: model.slideCount)
                 .help("Last slide (⌥⌘])")
-                .keyboardShortcut("]", modifiers: [.command, .option])
         }
         // macOS 26 and later: one floating Liquid Glass capsule holding both
         // buttons and the slide number, like the playback controls in

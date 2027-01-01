@@ -370,12 +370,14 @@ private struct ReviewEditor: View {
     }
 
     private func main(_ title: String) -> some View {
-        Button {
+        let check: @MainActor () -> Void = {
             model.checkAndGoOn()
             if !isLast { focusEditor() }
-        } label: { Text(verbatim: title).controlText() }
+        }
+        return Button(action: check) { Text(verbatim: title).controlText() }
             .prominentButton()
-            .keyboardShortcut(.return, modifiers: .command)
+            // View › Mark as Checked, which has the shortcut (⌘Return).
+            .focusedSceneValue(\.markAsChecked, model.canCheck(row) ? check : nil)
             .focused(focus, equals: .main)
             .disabled(!model.canCheck(row))
             .accessibilityLabel(label(title))

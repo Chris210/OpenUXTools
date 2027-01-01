@@ -22,10 +22,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard isExporting?() == true else { return .terminateNow }
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = String(localized: "Your copy is not finished. If you quit now, it will not be saved.")
-        alert.addButton(withTitle: String(localized: "Cancel"))
-        alert.addButton(withTitle: String(localized: "Quit Anyway"))
-        return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel
+        alert.messageText = String(localized: "Quit before your copy is saved?")
+        alert.informativeText = String(localized: "If you quit now, the copy will be lost.")
+        let quit = alert.addButton(withTitle: String(localized: "Quit Anyway"))
+        quit.hasDestructiveAction = true
+        // Return does nothing, so a stray key press never loses the copy.
+        quit.keyEquivalent = ""
+        // Set here, as AppKit only gives Esc to a button named "Cancel" in English.
+        alert.addButton(withTitle: String(localized: "Cancel")).keyEquivalent = "\u{1b}"
+        return alert.runModal() == .alertFirstButtonReturn ? .terminateNow : .terminateCancel
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -153,21 +158,7 @@ struct AccessibleSlidesApp: App {
                     MenuItemLabel("Check for Updates…", systemImage: "arrow.clockwise.circle")
                 }
                     .disabled(!updates.canCheckForUpdates)
-                // Support and Share are about the app, not help with it, so
-                // they sit in the app menu after About (HIG, The menu bar:
-                // the Help menu holds help). They were in the Help menu.
-                Divider()
-                // Opens the Gumroad page, where people can pay what they like.
-                Button { AppInfo.openSupportPage() } label: {
-                    MenuItemLabel("Support EverySlide", systemImage: "heart")
-                }
-                // Opens a new email with no recipient for the person to send
-                // to others. The app itself sends nothing.
-                Button { AppInfo.shareByEmail() } label: {
-                    MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
-                }
             }
-            CommandGroup(after: .appSettings) { SetupCommand(model: model) }
             CommandGroup(replacing: .newItem) {
                 Button { model.chooseFile() } label: {
                     MenuItemLabel("Open…", systemImage: "folder")
@@ -191,12 +182,15 @@ struct AccessibleSlidesApp: App {
                 } label: {
                     MenuItemLabel("Open Recent", systemImage: "clock")
                 }
-                Button { model.askToStartAgain() } label: {
+                Button { model.closeKeepingAnswers() } label: {
                     MenuItemLabel("Close File", systemImage: "xmark")
                 }
                 .keyboardShortcut("w", modifiers: [.command, .shift])
-                .disabled(model.fileURL == nil || model.saved != nil)
+                .disabled(model.fileURL == nil || model.saved != nil || model.isExporting)
+                Divider()
+                ExportCommand(model: model)
             }
+            CommandGroup(after: .textEditing) { FindCommand() }
             // View menu: Show/Hide Sidebar (⌃⌘S), as the HIG's standard View
             // menu has, then the two modes with ⌘1 and ⌘2.
             SidebarCommands()
@@ -222,6 +216,9 @@ struct AccessibleSlidesApp: App {
                 Button { model.openRow(by: -1) } label: { MenuItemLabel("Previous Item", systemImage: "chevron.up") }
                     .keyboardShortcut(.upArrow, modifiers: [.command, .option])
                     .disabled(!model.isReviewing)
+                MarkAsCheckedCommand()
+                Divider()
+                SlideCommands(model: model)
             }
             // Tools menu (Chris, 16 December 2026), between View and Window.
             // Install LibreOffice opens its download page in the browser; it
@@ -266,6 +263,25 @@ struct AccessibleSlidesApp: App {
                 .respectsReduceMotion()
                 .environment(model)
         }
+        .commands {
+            // Chris's order (1 January 2027). Share and Support are about the
+            // app, not help with it, so they are here, not in the Help menu.
+            // On this scene, as it adds Settings…: from the window's commands
+            // these items would come above it.
+            CommandGroup(after: .appSettings) {
+                SetupCommand(model: model)
+                Divider()
+                // Opens a new email with no recipient for the person to send
+                // to others. The app itself sends nothing.
+                Button { AppInfo.shareByEmail() } label: {
+                    MenuItemLabel("Share EverySlide…", systemImage: "square.and.arrow.up")
+                }
+                // Opens the Gumroad page, where people can pay what they like.
+                Button { AppInfo.openSupportPage() } label: {
+                    MenuItemLabel("Support EverySlide", systemImage: "heart")
+                }
+            }
+        }
     }
 }
 
@@ -299,6 +315,63 @@ private struct SetupCommand: View {
         }
         // Not over another sheet, or while a copy is being made.
         .disabled(model.isBusy || model.isExporting || model.batch != nil || model.saved != nil || model.isAskingToStartAgain)
+    }
+}
+
+/// Does what the main button on screen does when that exports.
+private struct ExportCommand: View {
+    let model: AppModel
+
+    var body: some View {
+        Button {
+            if model.batch != nil { model.saveCopies() } else { Task { await model.export() } }
+        } label: {
+            MenuItemLabel("Export…", systemImage: "square.and.arrow.up")
+        }
+        .disabled(!model.canExport)
+    }
+}
+
+/// What the page on screen offers the menu bar. Nil dims the menu item.
+extension FocusedValues {
+    @Entry var find: (@MainActor () -> Void)?
+    @Entry var markAsChecked: (@MainActor () -> Void)?
+}
+
+private struct FindCommand: View {
+    @FocusedValue(\.find) private var find
+
+    var body: some View {
+        Button { find?() } label: { MenuItemLabel("Find…", systemImage: "magnifyingglass") }
+            .keyboardShortcut("f")
+            .disabled(find == nil)
+    }
+}
+
+private struct MarkAsCheckedCommand: View {
+    @FocusedValue(\.markAsChecked) private var markAsChecked
+
+    var body: some View {
+        Button { markAsChecked?() } label: { MenuItemLabel("Mark as Checked", systemImage: "checkmark.circle") }
+            .keyboardShortcut(.return)
+            .disabled(markAsChecked == nil)
+    }
+}
+
+private struct SlideCommands: View {
+    let model: AppModel
+
+    var body: some View {
+        item("Next Slide", "chevron.forward", "]", to: model.previewSlide + 1)
+        item("Previous Slide", "chevron.backward", "[", to: model.previewSlide - 1)
+        item("First Slide", "chevron.backward.2", "[", [.command, .option], to: 1)
+        item("Last Slide", "chevron.forward.2", "]", [.command, .option], to: model.slideCount)
+    }
+
+    private func item(_ title: LocalizedStringKey, _ symbol: String, _ key: KeyEquivalent, _ modifiers: EventModifiers = .command, to slide: Int) -> some View {
+        Button { Task { await model.showSlide(slide) } } label: { MenuItemLabel(title, systemImage: symbol) }
+            .keyboardShortcut(key, modifiers: modifiers)
+            .disabled(!model.isShowingSlides || slide == model.previewSlide || !(1...max(1, model.slideCount)).contains(slide))
     }
 }
 

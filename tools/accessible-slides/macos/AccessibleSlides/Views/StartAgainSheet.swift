@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The box that asks before the open deck is let go, for Start Again in the
-// sidebar and in Automatic, and for File › Close File.
+// sidebar and in Automatic, and for File › Close File when the answers
+// could not be saved.
 
 import SwiftUI
 
@@ -23,8 +24,8 @@ struct StartAgainSheet: View {
                 Button { model.isAskingToStartAgain = false } label: { Text("Keep Working").controlText() }
                     .keyboardShortcut(.cancelAction)
                     .accessibilityIdentifier("start-again-cancel")
-                Button { model.closeFile() } label: { Text("Start Again").controlText() }
-                    .prominentButton()
+                Button(role: .destructive) { model.closeFile() } label: { Text("Start Again").controlText() }
+                    .foregroundStyle(OUX.danger)
                     .accessibilityIdentifier("start-again-confirm")
             }
             .controlSize(.large)

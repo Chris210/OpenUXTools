@@ -512,6 +512,7 @@ final class HelpSearch: NSObject, NSUserInterfaceItemSearching {
 struct HelpView: View {
     @Environment(AppModel.self) private var model
     @State private var query = ""
+    @State private var isSearching = false
     private let navigator = HelpNavigator.shared
 
     var body: some View {
@@ -563,7 +564,8 @@ struct HelpView: View {
             .onChange(of: navigator.requestedTopic) { show(navigator.requestedTopic, proxy) }
         }
         // The window's own search field (⌘F), in the toolbar as on other Mac windows.
-        .searchable(text: $query, placement: .toolbar, prompt: Text("Search Help"))
+        .searchable(text: $query, isPresented: $isSearching, placement: .toolbar, prompt: Text("Search Help"))
+        .focusedSceneValue(\.find) { isSearching = true }
         .background(OUX.background)
         .frame(minWidth: 480, minHeight: 400)
     }

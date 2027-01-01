@@ -211,9 +211,8 @@ struct ProfileMenu: View {
     }
 }
 
-/// Removing a profile cannot be undone, so the button works only when
-/// pressed and held (hold to confirm). With the keyboard or VoiceOver it
-/// asks first in a dialogue instead (HIG, Alerts).
+/// Removing a profile cannot be undone, so the button must be pressed and
+/// held (hold to confirm), or it asks first in a dialogue (HIG, Alerts).
 private struct RemoveProfileButton: View {
     @Environment(AppModel.self) private var model
     let profile: SavedProfile

@@ -16,7 +16,7 @@ them is `tools/everyslide-web`.
 | Pattern | What it does | Where it applies | Mac code |
 | --- | --- | --- | --- |
 | Toggle squash | A switch's knob, or a checkbox's box, flattens and widens while pressed, then springs back. | Every switch and checkbox. Toggles drawn as buttons squash briefly when they change. Menu-bar toggles are system menus and are left alone. | `.toggleStyle(.squashSwitch())`, `.squashCheckbox`, `.squashOnChange(of:)` |
-| Hold to confirm | A delete works only when pressed and held (1.2 s). A fill runs across the button while held; letting go early cancels. | Every delete or remove action for something the person made, such as saved profiles. Not for things that can be undone. | `HoldToConfirmButton` |
+| Hold to confirm | Press and hold (1.2 s) to delete; a fill runs across the button while held. A click, or letting go early, opens a confirmation dialogue instead. | Every delete or remove action for something the person made, such as saved profiles. Not for things that can be undone. | `HoldToConfirmButton` |
 | Pill glide | The selected pill of a segmented control glides to the choice clicked. | Every segmented control (two to four short choices). | `PillPicker` |
 | Skeleton handoff | A placeholder shaped like the content shows while it loads, then the content fades in over it. | Anything that takes noticeable time to appear: slide previews, lists built in the background. | `SkeletonHandoff`, `SkeletonRow`, `SlideSkeleton` |
 | Button to progress | A button that starts slow work shows a spinner and "…ing" words inside itself, keeping its size, until the work ends. | Buttons whose work runs for more than a moment: export, save, convert. | `WorkingLabel` |
@@ -35,8 +35,8 @@ them is `tools/everyslide-web`.
 - **Reduce Transparency.** No pattern uses see-through materials.
 - **Keyboard.** Every control works with Tab, Space and Return, and shows a
   focus ring. Segmented controls also move with the arrow keys. Hold to
-  confirm opens a confirmation dialogue from the keyboard, because holding a
-  key is hard for some people (WCAG 2.2 SC 2.1.1).
+  confirm opens a confirmation dialogue from the keyboard, as it does for a
+  click, because holding is hard for some people (WCAG 2.2 SC 2.1.1).
 - **VoiceOver.** Each control reads as what it is: a switch or checkbox with
   its state, a button, or a selected choice. Placeholders read as "Preparing
   the preview…" or similar; hold-to-confirm buttons ask for confirmation.
