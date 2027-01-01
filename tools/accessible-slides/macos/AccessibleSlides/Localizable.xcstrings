@@ -1288,6 +1288,9 @@
         }
       }
     },
+    "A few seconds left" : {
+
+    },
     "A preset is a starting point. What helps differs from person to person, so ask your audience where you can." : {
       "localizations" : {
         "ar" : {
@@ -10930,6 +10933,9 @@
         }
       }
     },
+    "Export…" : {
+
+    },
     "Fixes this presentation needs: %lld. Checks that found nothing: %lld." : {
       "localizations" : {
         "ar" : {
@@ -13070,6 +13076,9 @@
         }
       }
     },
+    "Hear This Voice" : {
+
+    },
     "Help support it" : {
       "localizations" : {
         "ar" : {
@@ -14996,6 +15005,9 @@
         }
       }
     },
+    "Keep EverySlide free" : {
+
+    },
     "Keep and Go to Next" : {
       "localizations" : {
         "ar" : {
@@ -15637,6 +15649,12 @@
           }
         }
       }
+    },
+    "Last Slide" : {
+
+    },
+    "Last slide (⌥⌘])" : {
+
     },
     "Leave them as comments on their slides" : {
       "localizations" : {
@@ -24412,6 +24430,9 @@
         }
       }
     },
+    "Read %@ again" : {
+
+    },
     "Read pages 26 to 39" : {
       "localizations" : {
         "ar" : {
@@ -32153,6 +32174,9 @@
         }
       }
     },
+    "autistic" : {
+
+    },
     "Background colours" : {
       "localizations" : {
         "ar" : {
@@ -34745,6 +34769,9 @@
         }
       }
     },
+    "dyslexic" : {
+
+    },
     "Install LibreOffice" : {
       "localizations" : {
         "ar" : {
@@ -36906,6 +36933,9 @@
         }
       }
     },
+    "About %@ left" : {
+
+    },
     "About EverySlide" : {
       "localizations" : {
         "ar" : {
@@ -38189,6 +38219,9 @@
           }
         }
       }
+    },
+    "accessibility only" : {
+
     },
     "Accessibility report" : {
       "localizations" : {
@@ -53384,6 +53417,9 @@
         }
       }
     },
+    "Automatic makes a copy for each profile. Review Each Change can also make one for them all, and Shortcuts always does." : {
+
+    },
     "Check the file with a screen reader before you share it." : {
       "localizations" : {
         "ar" : {
@@ -54025,6 +54061,9 @@
           }
         }
       }
+    },
+    "Back to Copies" : {
+
     },
     "Before" : {
       "localizations" : {
@@ -57236,6 +57275,9 @@
         }
       }
     },
+    "Click, or press and hold, to remove." : {
+
+    },
     "Close File" : {
       "localizations" : {
         "ar" : {
@@ -58948,6 +58990,9 @@
         }
       }
     },
+    "custom" : {
+
+    },
     "Custom" : {
       "localizations" : {
         "ar" : {
@@ -59161,6 +59206,9 @@
           }
         }
       }
+    },
+    "deaf and hard of hearing" : {
+
     },
     "Decorative image (screen readers skip it)" : {
       "localizations" : {
@@ -60875,6 +60923,9 @@
         }
       }
     },
+    "English as a second language" : {
+
+    },
     "EverySlide" : {
       "shouldTranslate" : false
     },
@@ -61733,6 +61784,9 @@
           }
         }
       }
+    },
+    "EverySlide is free and open source, with no adverts, tracking or locked features. Keeping it working takes time: each new version of macOS and PowerPoint needs testing, and each new accessibility check needs research." : {
+
     },
     "EverySlide is free software under the GNU General Public License 3.0. You can inspect and change the code at github.com/Chris210/OpenUXTools. Atkinson Hyperlegible Next is used under the SIL Open Font License 1.1." : {
       "localizations" : {
@@ -76559,6 +76613,9 @@
         }
       }
     },
+    "neurodivergent" : {
+
+    },
     "Neurodivergent (%lld)" : {
       "localizations" : {
         "ar" : {
@@ -79572,6 +79629,9 @@
           }
         }
       }
+    },
+    "Off is recommended. macOS 27 removed most icons from its own menus, so menus without them match the rest of your Mac. Turn this on if icons help you find commands." : {
+
     },
     "On" : {
       "localizations" : {
@@ -88989,6 +89049,12 @@
         }
       }
     },
+    "Reinstall Accessible Fonts" : {
+
+    },
+    "Reinstall LibreOffice" : {
+
+    },
     "Remove “%@”?" : {
       "localizations" : {
         "ar" : {
@@ -98405,6 +98471,9 @@
         }
       }
     },
+    "Support" : {
+
+    },
     "Support EverySlide" : {
       "localizations" : {
         "ar" : {
@@ -98618,6 +98687,9 @@
           }
         }
       }
+    },
+    "Support EverySlide on Gumroad" : {
+
     },
     "Text in EverySlide" : {
       "localizations" : {
@@ -103992,6 +104064,9 @@
           }
         }
       }
+    },
+    "This opens Gumroad in your web browser. Everything keeps working whether you pay or not." : {
+
     },
     "Tip: swipe left or right with two fingers on the slides to change slide." : {
       "localizations" : {
@@ -109565,6 +109640,9 @@
         }
       },
       "comment" : "Progress while the app changes a deck. First number: the current slide. Second: all slides."
+    },
+    "Working out the time left…" : {
+
     },
     "Works offline. Your files never leave this device." : {
       "localizations" : {
@@ -117124,6 +117202,15 @@
         }
       }
     },
+    "Find…" : {
+
+    },
+    "First Slide" : {
+
+    },
+    "First slide (⌥⌘[)" : {
+
+    },
     "In your Fonts folder but not in use: %@. Check in Font Book for fonts that are turned off." : {
       "localizations" : {
         "ar" : {
@@ -118431,6 +118518,9 @@
           }
         }
       }
+    },
+    "Not read out, as you chose" : {
+
     },
     "Open Font Book" : {
       "localizations" : {
@@ -121001,6 +121091,12 @@
           }
         }
       }
+    },
+    "Do not read out" : {
+
+    },
+    "Do not read this out. It stays on the slide, marked as decorative." : {
+
     },
     "Video" : {
       "localizations" : {
@@ -130210,6 +130306,12 @@
         }
       }
     },
+    "If it has saved you an evening of fixing slides, or helped one student read them, please consider paying something towards it. People who can pay keep it free for people who cannot." : {
+
+    },
+    "If you quit now, the copy will be lost." : {
+
+    },
     "Add missing alt text: %lld" : {
       "localizations" : {
         "ar" : {
@@ -135346,6 +135448,9 @@
         }
       }
     },
+    "Quit before your copy is saved?" : {
+
+    },
     "Make accessible copies" : {
       "localizations" : {
         "ar" : {
@@ -137705,6 +137810,9 @@
           }
         }
       }
+    },
+    "low vision" : {
+
     },
     "Presentations found: %lld" : {
       "localizations" : {
