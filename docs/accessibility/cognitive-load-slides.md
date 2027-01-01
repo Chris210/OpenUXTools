@@ -2,7 +2,7 @@
 
 Cut the effort of finding and decoding a slide, and keep the effort of learning the subject.
 
-Open UX Tools · Updated 30 December 2026
+Open UX Tools · Updated 1 January 2027
 
 Learning a difficult idea takes effort, and a slide should not add to it. Hunting for the right label, decoding a legend or rereading a tangled instruction uses attention that your audience needs for the subject. Remove that work and leave the subject alone.
 
@@ -42,7 +42,7 @@ This lecture slide covered two topics. When the line spacing was widened, EveryS
 
 WCAG does not set a maximum number of words for a slide. Some data is dense because the subject is. Split it where the logic allows, or hand it out.
 
-Speaker notes are a good home for detail, but only if you share them with the slides. EverySlide can list the slides that have no notes. It never writes notes for you.
+Speaker notes are a good home for detail, but only if you share them with the slides. EverySlide can list the slides that have no notes. If you choose, it can also add prompts to the notes that remind you to describe pictures and charts aloud.
 
 ## What EverySlide flags
 

@@ -2,7 +2,7 @@
 
 What a checker can measure, what it can only guess, and the five checks you still have to do yourself.
 
-Open UX Tools · Updated 30 December 2026
+Open UX Tools · Updated 1 January 2027
 
 A checker can measure contrast on a plain background. It can see that a picture has no description. It cannot tell whether a description is true, or whether a student will understand the slide. So a report with no findings means the software found nothing. It does not mean the deck is accessible.
 
@@ -18,7 +18,7 @@ A checker can measure contrast on a plain background. It can see that a picture 
 
 A description can be present and wrong. A text box can sit at the top of the slide and be read last. Large text on a crowded slide can still be unreadable. A tagged PDF can have its tags in the wrong order. A checker may pass all four.
 
-EverySlide has the same limits. At level AA, its default, it makes 16 WCAG checks and offers 23 neuroinclusive adjustments. Some of these only flag a problem. When it cannot measure something reliably, such as the contrast of text over a picture, it leaves it alone and lists it for you.
+EverySlide has the same limits. At level AA, its default, it makes 17 WCAG checks and offers 27 neuroinclusive adjustments. Some of these only flag a problem. When it cannot measure something reliably, such as text over a video, it leaves it alone and lists it for you.
 
 ## Five checks to do yourself
 
